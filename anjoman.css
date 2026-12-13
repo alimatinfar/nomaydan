@@ -1,0 +1,66 @@
+/* ============================================================================
+   Anjoman Max SemiPro  —  self-hosted webfont
+   Source: C:\Users\sahand\Desktop\site\Anjoman Max SemiPro
+   Family  : AnjomanMax      (Latin + Persian, proportional figures)
+             AnjomanMaxFN    (Persian-numeral variant, same design)
+   License : commercial / proprietary (fontiran.com) — see FontLicense.txt
+   ---------------------------------------------------------------------------
+   Weight map follows the shipped files, not the generic 100-900 scale, so the
+   design keeps its intended rhythm:
+     300 Light · 400 Regular · 500 Medium · 600 SemiBold · 700 Bold
+     800 ExtraBold · 900 Black
+   Extra cuts (Thin 100, ExtraLight 200, Heavy 750, SuperHeavy 850, Fat 950,
+   ExtraBlack 950) are registered on distinct numeric slots so `font-weight`
+   resolves to the real artwork instead of a synthetic bold.
+   ========================================================================== */
+
+/* ---------- 1. Base family — AnjomanMax ---------- */
+@font-face{font-family:"AnjomanMax";src:url("AnjomanMax-Thin.woff2") format("woff2");font-weight:100;font-style:normal;font-display:swap}
+@font-face{font-family:"AnjomanMax";src:url("AnjomanMax-ExLight.woff2") format("woff2");font-weight:200;font-style:normal;font-display:swap}
+@font-face{font-family:"AnjomanMax";src:url("AnjomanMax-Light.woff2") format("woff2");font-weight:300;font-style:normal;font-display:swap}
+@font-face{font-family:"AnjomanMax";src:url("AnjomanMax-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"AnjomanMax";src:url("AnjomanMax-Medium.woff2") format("woff2");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"AnjomanMax";src:url("AnjomanMax-SemiBold.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:"AnjomanMax";src:url("AnjomanMax-Bold.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"AnjomanMax";src:url("AnjomanMax-ExBold.woff2") format("woff2");font-weight:800;font-style:normal;font-display:swap}
+@font-face{font-family:"AnjomanMax";src:url("AnjomanMax-Black.woff2") format("woff2");font-weight:900;font-style:normal;font-display:swap}
+/* display-only cuts */
+@font-face{font-family:"AnjomanMax";src:url("AnjomanMax-Hv.woff2") format("woff2");font-weight:750;font-style:normal;font-display:swap}
+@font-face{font-family:"AnjomanMax";src:url("AnjomanMax-SuperHv.woff2") format("woff2");font-weight:850;font-style:normal;font-display:swap}
+@font-face{font-family:"AnjomanMax";src:url("AnjomanMax-ExBlack.woff2") format("woff2");font-weight:920;font-style:normal;font-display:swap}
+@font-face{font-family:"AnjomanMax";src:url("AnjomanMax-Fat.woff2") format("woff2");font-weight:950;font-style:normal;font-display:swap}
+
+/* ---------- 2. Persian-numeral family — AnjomanMaxFN ----------
+   Use it for prices, counters, timers and any place where ۰۱۲۳ must be the
+   Persian shapes even when the markup carries Latin digits.            */
+@font-face{font-family:"AnjomanMaxFN";src:url("AnjomanMaxFN-Thin.woff2") format("woff2");font-weight:100;font-style:normal;font-display:swap}
+@font-face{font-family:"AnjomanMaxFN";src:url("AnjomanMaxFN-ExLight.woff2") format("woff2");font-weight:200;font-style:normal;font-display:swap}
+@font-face{font-family:"AnjomanMaxFN";src:url("AnjomanMaxFN-Light.woff2") format("woff2");font-weight:300;font-style:normal;font-display:swap}
+@font-face{font-family:"AnjomanMaxFN";src:url("AnjomanMaxFN-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"AnjomanMaxFN";src:url("AnjomanMaxFN-Medium.woff2") format("woff2");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"AnjomanMaxFN";src:url("AnjomanMaxFN-SemiBold.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:"AnjomanMaxFN";src:url("AnjomanMaxFN-Bold.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"AnjomanMaxFN";src:url("AnjomanMaxFN-ExBold.woff2") format("woff2");font-weight:800;font-style:normal;font-display:swap}
+@font-face{font-family:"AnjomanMaxFN";src:url("AnjomanMaxFN-Black.woff2") format("woff2");font-weight:900;font-style:normal;font-display:swap}
+@font-face{font-family:"AnjomanMaxFN";src:url("AnjomanMaxFN-Hv.woff2") format("woff2");font-weight:750;font-style:normal;font-display:swap}
+@font-face{font-family:"AnjomanMaxFN";src:url("AnjomanMaxFN-SuperHv.woff2") format("woff2");font-weight:850;font-style:normal;font-display:swap}
+@font-face{font-family:"AnjomanMaxFN";src:url("AnjomanMaxFN-ExBlack.woff2") format("woff2");font-weight:920;font-style:normal;font-display:swap}
+@font-face{font-family:"AnjomanMaxFN";src:url("AnjomanMaxFN-Fat.woff2") format("woff2");font-weight:950;font-style:normal;font-display:swap}
+
+/* ---------- 3. Global application ---------- */
+:root{
+  --ff-body:"AnjomanMax","AnjomanMaxFN","Vazirmatn","Tahoma",sans-serif;
+  --ff-disp:"AnjomanMax","AnjomanMaxFN","Vazirmatn",sans-serif;
+  --ff-num:"AnjomanMaxFN","AnjomanMax","Vazirmatn",sans-serif;
+}
+/* Anjoman Max sits optically larger and slightly tighter than Vazirmatn.
+   Normalising tracking keeps the previous line lengths intact. */
+html{ -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale; text-rendering:optimizeLegibility; }
+body,button,input,textarea,select{font-family:var(--ff-body);letter-spacing:-.003em}
+/* Persian numerals everywhere a number is displayed as content */
+.amount b,.chip-amt,.price b,.qty small,.film-dur,.sum-row .v,.lot-step i,
+[data-count],.acc-row .val,.donate-note b,.fsum,.toast b{font-variant-numeric:normal}
+/* tabular figures for aligned numeric columns */
+.amount b,.chip-amt,.sum-row .v,.film-dur,.acc-row .val{font-feature-settings:"ss06" 1;font-variant-numeric:tabular-nums}
+/* optional Persian-numeral feature — opt in with class="fa-num" */
+.fa-num{font-family:var(--ff-num);font-feature-settings:"ss05" 1}

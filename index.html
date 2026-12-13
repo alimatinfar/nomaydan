@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اینفوگرافیک ترغیب مدارس نومیدان</title>
+    <style>
+        /* تعریف فونت انجمن مکس */
+        @font-face {
+            font-family: 'AnjomanMax';
+            src: url('AnjomanMaxFN-Regular.woff2') format('woff2');
+            font-weight: 400;
+            font-style: normal;
+        }
+        @font-face {
+            font-family: 'AnjomanMax';
+            src: url('AnjomanMaxFN-ExBold.woff2') format('woff2');
+            font-weight: 700;
+            font-style: normal;
+        }
+        @font-face {
+            font-family: 'AnjomanMax';
+            src: url('AnjomanMaxFN-Fat.woff2') format('woff2');
+            font-weight: 800;
+            font-style: normal;
+        }
+        @font-face {
+            font-family: 'AnjomanMax';
+            src: url('AnjomanMaxFN-ExBlack.woff2') format('woff2');
+            font-weight: 900;
+            font-style: normal;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'AnjomanMax', sans-serif;
+        }
+
+        body {
+            background-color: #f4f6f9;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            padding: 10px;
+        }
+
+        .infographic {
+            background-color: #ffffff;
+            width: 100%;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            overflow: hidden;
+            border: 1px solid #e0e0e0;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #0b3d2e, #1b6e53);
+            color: white;
+            padding: 35px 20px;
+            text-align: center;
+        }
+
+        .header p {
+            font-size: 34px;
+            font-weight: 900;
+            line-height: 1.6;
+        }
+
+        /* Charts Section */
+        .charts-container {
+            display: flex;
+            justify-content: center;
+            padding: 35px 20px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .chart-box {
+            text-align: center;
+        }
+
+        .chart-title {
+            font-size: 24px;
+            color: #333;
+            margin-bottom: 25px;
+            font-weight: 700;
+        }
+
+        /* Donut Chart */
+        .donut {
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            margin: 0 auto 25px;
+            background: conic-gradient(
+                #2ecc71 0% 42%, 
+                #e74c3c 42% 100%
+            );
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .donut-inner {
+            width: 170px;
+            height: 170px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .donut-inner .percent {
+            font-size: 46px;
+            font-weight: 900;
+            color: #e74c3c;
+        }
+
+        .donut-inner .label {
+            font-size: 18px;
+            color: #777;
+            font-weight: 400;
+        }
+
+        .legend {
+            display: flex;
+            flex-direction: row;
+            justify-content: center;
+            gap: 40px;
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .dot {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .dot.green { background-color: #2ecc71; }
+        .dot.red { background-color: #e74c3c; }
+
+        /* Lists Section */
+        .lists-container {
+            display: flex;
+            padding: 35px;
+            gap: 35px;
+            background-color: #fff;
+            border-bottom: 1px solid #eee;
+        }
+
+        .list-box {
+            flex: 1;
+            background-color: #f9f9f9;
+            border-radius: 12px;
+            padding: 25px;
+            border: 1px solid #eee;
+        }
+
+        .list-box h3 {
+            font-size: 26px;
+            margin-bottom: 20px;
+            text-align: center;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #ddd;
+            font-weight: 900;
+        }
+
+        .list-box.approved h3 { color: #1b6e53; border-color: #2ecc71; }
+        .list-box.pending h3 { color: #c0392b; border-color: #e74c3c; }
+
+        /* تک‌گرید برای لیست مدارس */
+        .list-box ul {
+            list-style: none;
+            font-size: 24px;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+
+        .list-box li {
+            padding: 15px 20px;
+            border-bottom: 1px dashed #ddd;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #333;
+            background: #fff;
+            border-radius: 8px;
+            font-weight: 700;
+            position: relative; /* برای قرارگیری آیکون */
+            padding-right: 45px; /* فضا برای آیکون سمت راست */
+        }
+
+        /* آیکون تیک سبز برای مدارس تأیید شده */
+        .list-box.approved li::before {
+            content: "✅";
+            position: absolute;
+            right: 12px;
+            font-size: 22px;
+        }
+
+        /* آیکون ضربدر قرمز برای مدارس در انتظار */
+        .list-box.pending li::before {
+            content: "❌";
+            position: absolute;
+            right: 12px;
+            font-size: 22px;
+        }
+
+        .list-box li span.code {
+            font-size: 20px;
+            color: #666;
+            background: #f4f4f4;
+            padding: 5px 12px;
+            border-radius: 5px;
+            direction: ltr;
+            font-weight: 600;
+        }
+
+        /* Action Section */
+        .action-section {
+            padding: 35px 35px;
+            background-color: #fafafa;
+        }
+
+        .action-title {
+            font-size: 28px;
+            color: #333;
+            margin-bottom: 25px;
+            font-weight: 900;
+            border-right: 6px solid #2ecc71;
+            padding-right: 15px;
+        }
+
+        /* تک‌گرید برای مزایا */
+        .benefit-list {
+            list-style: none;
+            margin-bottom: 30px;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+        }
+
+        .benefit-list li {
+            font-size: 24px;
+            color: #555;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: #fff;
+            padding: 18px;
+            border-radius: 10px;
+            border: 1px solid #eee;
+            font-weight: 400;
+        }
+
+        .benefit-list li strong {
+            font-weight: 600;
+        }
+
+        .benefit-list li::before {
+            content: "✅";
+            font-size: 22px;
+            flex-shrink: 0;
+        }
+
+        /* CTA Button */
+        .cta-button {
+            display: block;
+            width: 100%;
+            padding: 22px;
+            background: linear-gradient(135deg, #1b6e53, #0b3d2e);
+            color: white;
+            text-align: center;
+            text-decoration: none;
+            border-radius: 12px;
+            font-size: 26px;
+            font-weight: 900;
+            box-shadow: 0 5px 15px rgba(27, 110, 83, 0.3);
+            transition: transform 0.2s;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+        }
+
+        .footer {
+            text-align: center;
+            padding: 20px;
+            font-size: 17px;
+            color: #888;
+            background-color: #fff;
+            border-top: 1px solid #eee;
+            font-weight: 400;
+        }
+
+        /* ریسپانسیو */
+        @media (max-width: 900px) {
+            .lists-container {
+                flex-direction: column;
+            }
+        }
+        @media (max-width: 600px) {
+            .list-box ul {
+                font-size: 20px;
+            }
+            .benefit-list li {
+                font-size: 20px;
+            }
+            .header p {
+                font-size: 26px;
+            }
+            .list-box li {
+                padding-right: 35px; /* تنظیم فاصله آیکون در موبایل */
+            }
+            .list-box.approved li::before,
+            .list-box.pending li::before {
+                font-size: 18px;
+                right: 10px;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="infographic">
+        <!-- Header -->
+        <div class="header">
+            <p>آیا مدرسه شما در لیست منتخبین نومیدان جا مانده است؟</p>
+        </div>
+
+        <!-- Charts -->
+        <div class="charts-container">
+            <div class="chart-box">
+                <div class="chart-title">وضعیت کلی ثبت‌نام</div>
+                <div class="donut">
+                    <div class="donut-inner">
+                        <span class="percent">۵۸٪</span>
+                        <span class="label">تکمیل نشده</span>
+                    </div>
+                </div>
+                <div class="legend">
+                    <div class="legend-item"><span class="dot green"></span> تأیید شده (۲۳ مدرسه)</div>
+                    <div class="legend-item"><span class="dot red"></span> در انتظار ثبت‌نام (۳۲ مدرسه)</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Lists Section -->
+        <div class="lists-container">
+            <!-- Approved List -->
+            <div class="list-box approved">
+                <h3>✅ مدارس تأیید شده</h3>
+                <ul>
+                    <li>۲۲ بهمن ۵۷ <span class="code">۹۵۱۲۰۳۳۸</span></li>
+                    <li>امام خمینی ۱ <span class="code">۹۶۰۱۳۸۸۷</span></li>
+                    <li>امام رضا (ع) ۱ <span class="code">۹۶۱۱۸۰۷۱</span></li>
+                    <li>امام هادی (ع) <span class="code">۱۳۱۵۷۰۰۱</span></li>
+                    <li>امیرالمومنین <span class="code">۱۳۱۳۸۰۰۹</span></li>
+                    <li>امیرالمومنین ۲ <span class="code">۹۶۰۹۹۹۸۷</span></li>
+                    <li>باقرالعلوم <span class="code">۸۰۰۴۸۲۴۵</span></li>
+                    <li>بیست ودوهم ۵۷ ابتدایی <span class="code">۱۳۱۱۲۷۰۳</span></li>
+                    <li>جوادالائمه <span class="code">۱۳۱۵۳۱۰۸</span></li>
+                    <li>دبستان شهید محسن نهضت شهریاری <span class="code">۴۰۹۹۰۸۱۱</span></li>
+                    <li>سما شهری <span class="code">۹۶۰۷۴۳۷۶</span></li>
+                    <li>شهید ابراهیمیان ۲ <span class="code">۸۰۰۵۶۷۸۳</span></li>
+                    <li>شهید بهشتی ۱ <span class="code">۹۵۱۱۸۳۴۷</span></li>
+                    <li>شهید بهشتی ۲ <span class="code">۹۵۱۱۸۳۴۹</span></li>
+                    <li>شهید تندگویان ۱ <span class="code">۹۵۱۱۸۳۲۷</span></li>
+                    <li>شهید تندگویان ۲ <span class="code">۹۵۱۱۸۳۲۸</span></li>
+                    <li>شهید صدوقی ۲ <span class="code">۹۵۱۴۲۳۴۷</span></li>
+                    <li>علی اکبر طالبی دو <span class="code">۹۶۰۳۸۴۴۷</span></li>
+                    <li>علی اکبر طالبی یک <span class="code">۹۶۰۴۱۷۲۸</span></li>
+                    <li>لقمان حکیم <span class="code">۱۳۱۰۹۱۰۷</span></li>
+                    <li>هدایت ۲ <span class="code">۹۶۰۲۰۰۷۵</span></li>
+                    <li>همايونتاج بازيار <span class="code">۴۰۹۹۴۶۰۲</span></li>
+                    <li>یونس میرزایی <span class="code">۱۳۱۰۰۸۰۹</span></li>
+                </ul>
+            </div>
+
+            <!-- Pending List -->
+            <div class="list-box pending">
+                <h3>⏳ در انتظار ثبت‌نام</h3>
+                <ul>
+                    <li>آل محمد (ص) <span class="code">۹۶۰۸۶۳۹۲</span></li>
+                    <li>آل یاسین <span class="code">۱۳۱۶۷۱۰۱</span></li>
+                    <li>ابن سینا ۲ <span class="code">۸۰۰۶۴۳۹۷</span></li>
+                    <li>امام خمینی ۲ <span class="code">۹۶۰۱۳۸۸۸</span></li>
+                    <li>امام رضا (ع) ۲ <span class="code">۸۰۰۱۳۶۰۱</span></li>
+                    <li>امام موسی کاظم (ع) <span class="code">۹۶۰۱۹۱۰۸</span></li>
+                    <li>امامت <span class="code">۱۳۱۶۷۳۰۲</span></li>
+                    <li>امین <span class="code">۹۵۱۱۱۹۹۰</span></li>
+                    <li>اندیشه دانشجو <span class="code">۸۰۰۶۴۴۵۰</span></li>
+                    <li>بحرالعلوم <span class="code">۹۶۰۳۶۵۴۰</span></li>
+                    <li>پیام (پ) <span class="code">۱۳۱۰۷۱۰۳</span></li>
+                    <li>حافظ <span class="code">۹۵۱۱۲۰۶۷</span></li>
+                    <li>حافظ ابتدایی <span class="code">۱۳۱۴۲۹۰۳</span></li>
+                    <li>حضرت عبدالعظیم <span class="code">۹۵۱۱۲۰۶۵</span></li>
+                    <li>حمزه سیدالشهداء (پسران) <span class="code">۱۳۱۰۷۸۰۱</span></li>
+                    <li>رسالت <span class="code">۹۵۱۱۲۰۶۰</span></li>
+                    <li>سروش <span class="code">۱۳۱۳۹۰۰۰</span></li>
+                    <li>سفیران دانش <span class="code">۸۰۰۴۳۶۹۴</span></li>
+                    <li>سلمان فارسی پسران <span class="code">۱۳۱۰۷۲۰۴</span></li>
+                    <li>سما <span class="code">۸۰۰۵۴۴۱۵</span></li>
+                    <li>شهید ایوبی <span class="code">۹۵۱۱۱۹۹۹</span></li>
+                    <li>شهید بهشتی <span class="code">۹۵۰۶۱۴۲۷</span></li>
+                    <li>شهید بهشتی <span class="code">۹۵۱۱۲۰۷۱</span></li>
+                    <li>شهید سردار قاسم سلیمانی <span class="code">۸۰۰۱۵۱۷۳</span></li>
+                    <li>شهید سید مهدی موسوی <span class="code">۴۰۹۶۹۱۸۱</span></li>
+                    <li>شهید صدوقی <span class="code">۹۵۱۱۲۰۴۷</span></li>
+                    <li>شهید عباسی (پسران) <span class="code">۱۳۱۰۶۲۰۷</span></li>
+                    <li>شهید مطهری <span class="code">۹۵۱۱۲۰۵۶</span></li>
+                    <li>شهید منتظری <span class="code">۹۵۱۱۲۰۷۵</span></li>
+                    <li>شهیدباهنر۱ <span class="code">۱۳۱۳۱۸۰۱</span></li>
+                    <li>شهیدحبیب پورپسران <span class="code">۱۳۱۰۱۵۰۴</span></li>
+                    <li>شهیددکترچمران <span class="code">۸۰۰۴۴۷۳۵</span></li>
+                    <li>شهیدفهمیده <span class="code">۸۰۰۴۰۸۴۳</span></li>
+                    <li>شهیدمفتح ۱ <span class="code">۱۳۱۰۸۰۰۱</span></li>
+                    <li>عرفان <span class="code">۹۶۰۲۵۱۷۳</span></li>
+                    <li>عرفان <span class="code">۱۳۱۶۸۳۰۴</span></li>
+                    <li>علم وصنعت <span class="code">۹۵۰۱۴۲۴۱</span></li>
+                    <li>فخر صادق <span class="code">۴۰۹۶۹۳۸۴</span></li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Action Section -->
+        <div class="action-section">
+            <div class="action-title">با ثبت‌نام چه چیزی به دست می‌آورید؟</div>
+            <ul class="benefit-list">
+                <li>معرفی <strong>۱۵ دانش‌آموز برتر</strong> مدرسه به مرحله استانی</li>
+                <li>دریافت <strong>گواهی پایان دوره</strong> برای تمامی شرکت‌کنندگان</li>
+                <li>شانس حضور در <strong>مرحله ملی</strong> و دریافت مدال نومیدان</li>
+                <li>حضور در جدول رده‌بندی و رقابت شهرستانی</li>
+            </ul>
+            <a href="https://nomaydan.ir" class="cta-button">همین حالا پروفایل مدرسه را تکمیل کنید</a>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            پشتیبانی: پیام‌رسان ایتا و بله | آدرس: nomaydan.ir
+        </div>
+    </div>
+
+</body>
+</html>
