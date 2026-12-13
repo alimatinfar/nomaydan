@@ -50,6 +50,7 @@
         .infographic {
             background-color: #ffffff;
             width: 100%;
+            max-width: 1200px; /* حداکثر عرض در دسکتاپ */
             border-radius: 12px;
             box-shadow: 0 10px 30px rgba(0,0,0,0.1);
             overflow: hidden;
@@ -193,6 +194,7 @@
 
         .list-box li {
             padding: 15px 20px;
+            padding-right: 45px; /* فضا برای آیکون */
             border-bottom: 1px dashed #ddd;
             display: flex;
             justify-content: space-between;
@@ -201,15 +203,14 @@
             background: #fff;
             border-radius: 8px;
             font-weight: 700;
-            position: relative; /* برای قرارگیری آیکون */
-            padding-right: 45px; /* فضا برای آیکون سمت راست */
+            position: relative;
         }
 
         /* آیکون تیک سبز برای مدارس تأیید شده */
         .list-box.approved li::before {
             content: "✅";
             position: absolute;
-            right: 12px;
+            right: 15px;
             font-size: 22px;
         }
 
@@ -217,13 +218,14 @@
         .list-box.pending li::before {
             content: "❌";
             position: absolute;
-            right: 12px;
+            right: 15px;
             font-size: 22px;
         }
 
         .list-box li span.code {
             font-size: 20px;
             color: #666;
+            font-family: monospace;
             background: #f4f4f4;
             padding: 5px 12px;
             border-radius: 5px;
@@ -308,32 +310,126 @@
             font-weight: 400;
         }
 
-        /* ریسپانسیو */
+        /* ========================================= */
+        /* ریسپانسیو برای تبلت و موبایل */
+        /* ========================================= */
+
+        /* تبلت و صفحات متوسط */
         @media (max-width: 900px) {
             .lists-container {
                 flex-direction: column;
-            }
-        }
-        @media (max-width: 600px) {
-            .list-box ul {
-                font-size: 20px;
-            }
-            .benefit-list li {
-                font-size: 20px;
+                padding: 25px;
+                gap: 25px;
             }
             .header p {
-                font-size: 26px;
+                font-size: 28px;
+            }
+            .action-title {
+                font-size: 24px;
+            }
+            .list-box ul {
+                font-size: 22px;
+            }
+            .benefit-list li {
+                font-size: 22px;
+            }
+        }
+
+        /* موبایل */
+        @media (max-width: 600px) {
+            body {
+                padding: 5px;
+            }
+            .header {
+                padding: 25px 15px;
+            }
+            .header p {
+                font-size: 20px;
+            }
+            .charts-container {
+                padding: 25px 15px;
+            }
+            .chart-title {
+                font-size: 20px;
+            }
+            .donut {
+                width: 160px;
+                height: 160px;
+            }
+            .donut-inner {
+                width: 120px;
+                height: 120px;
+            }
+            .donut-inner .percent {
+                font-size: 32px;
+            }
+            .donut-inner .label {
+                font-size: 14px;
+            }
+            .legend {
+                flex-direction: column;
+                gap: 10px;
+                font-size: 16px;
+            }
+            .lists-container {
+                padding: 15px;
+                gap: 15px;
+            }
+            .list-box {
+                padding: 15px;
+            }
+            .list-box h3 {
+                font-size: 20px;
+                margin-bottom: 15px;
+                padding-bottom: 10px;
+            }
+            .list-box ul {
+                font-size: 18px;
+                gap: 8px;
             }
             .list-box li {
-                padding-right: 35px; /* تنظیم فاصله آیکون در موبایل */
+                padding: 10px 12px;
+                padding-right: 35px;
             }
             .list-box.approved li::before,
             .list-box.pending li::before {
                 font-size: 18px;
                 right: 10px;
             }
+            .list-box li span.code {
+                font-size: 14px;
+                padding: 3px 8px;
+            }
+            .action-section {
+                padding: 20px 15px;
+            }
+            .action-title {
+                font-size: 20px;
+                margin-bottom: 15px;
+                padding-right: 10px;
+                border-right-width: 4px;
+            }
+            .benefit-list {
+                gap: 10px;
+            }
+            .benefit-list li {
+                font-size: 17px;
+                padding: 12px;
+                gap: 8px;
+            }
+            .benefit-list li::before {
+                font-size: 18px;
+            }
+            .cta-button {
+                padding: 15px;
+                font-size: 18px;
+                border-radius: 8px;
+            }
+            .footer {
+                padding: 15px;
+                font-size: 14px;
+            }
         }
-
     </style>
 </head>
 <body>
